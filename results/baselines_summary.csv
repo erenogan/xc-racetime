@@ -1,0 +1,15 @@
+scenario,model,rmse_mean,rmse_std,mae_mean,r2_mean
+A_with_wave,GradientBoosting,13.028,2.874,8.753,0.707
+A_with_wave,RandomForest,13.447,3.036,8.891,0.691
+A_with_wave,SVR,13.455,3.621,9.053,0.694
+A_with_wave,Ridge,14.044,3.29,9.872,0.666
+A_with_wave,DecisionTree,14.094,2.971,9.727,0.657
+A_with_wave,MLP,16.04,3.823,10.829,0.536
+A_with_wave,GRNN,17.006,3.814,11.636,0.513
+B_without_wave,SVR,17.079,3.503,12.045,0.505
+B_without_wave,GradientBoosting,17.431,2.94,12.408,0.477
+B_without_wave,RandomForest,18.427,2.683,13.326,0.419
+B_without_wave,Ridge,19.271,3.418,14.092,0.369
+B_without_wave,GRNN,20.086,3.944,14.419,0.32
+B_without_wave,MLP,20.257,4.956,14.384,0.265
+B_without_wave,DecisionTree,21.645,2.912,16.3,0.197

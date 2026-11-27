@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+*.log
+# raw data is shared privately by the supervisor; do not publish it if the repo becomes public
+data/raw/*
+data/processed/
+
+!data/raw/README.txt

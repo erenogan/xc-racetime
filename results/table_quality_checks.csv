@@ -1,0 +1,8 @@
+,violations,share_%
+YRS10 > 10 (question covers the past 10 years),131,35.5
+YRS10 > YRSALL (last 10 years > lifetime),155,42.0
+BMT5 > BMT10,0,0.0
+RaceComp > RacePlnd (completed > planned),7,1.9
+BMI differs from SRBM / SRBH^2 by > 0.5,0,0.0
+Wave 1 (elite men) with a female skier,0,0.0
+Wave 2 (elite women) with a male skier,0,0.0
