@@ -1,0 +1,9 @@
+scenario,analysis,rmse,detail,n_models_compared
+A_with_wave,0_median_over_all_subsets,17.63061623290779,median of best-sigma RMSE over all allowed subsets,2047
+A_with_wave,1_reproduce_best_of_one_split,14.66656523634198,Wave+HrsOther+RacePlnd | sigma=0.489,32752
+A_with_wave,2_selected_model_on_20_fresh_splits,14.647592806005335,"sd=0.21, min=14.22, max=14.99",1
+A_with_wave,3_nested_cv_of_whole_procedure,14.764272885367028,sd over 30 outer folds=3.38,32752
+B_without_wave,0_median_over_all_subsets,20.50083973221196,median of best-sigma RMSE over all allowed subsets,1023
+B_without_wave,1_reproduce_best_of_one_split,18.738735394319015,YRS10+RaceComp+RacePlnd | sigma=0.6135,16368
+B_without_wave,2_selected_model_on_20_fresh_splits,18.68053608428676,"sd=0.15, min=18.41, max=19.03",1
+B_without_wave,3_nested_cv_of_whole_procedure,18.950882698872515,sd over 30 outer folds=3.63,16368
