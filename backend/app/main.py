@@ -17,7 +17,7 @@ import joblib
 import numpy as np
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, create_model, model_validator
+from pydantic import BaseModel, Field, ValidationInfo, create_model, field_validator
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))  # the saved models reference classes in src/
@@ -97,11 +97,13 @@ _Base = create_model("PredictBase", **{n: _field(n, c, k) for n, c, _, _, k, _ i
 
 
 class PredictRequest(_Base):
-    @model_validator(mode="after")
-    def bmt_consistency(self):  # FR-5
-        if self.bmt_races_5y > self.bmt_races_10y:
-            raise ValueError("bmt_races_5y cannot be greater than bmt_races_10y")
-        return self
+    @field_validator("bmt_races_10y")
+    @classmethod
+    def bmt_consistency(cls, v, info: ValidationInfo):  # FR-5; error is reported on bmt_races_10y
+        five = info.data.get("bmt_races_5y")
+        if five is not None and five > v:
+            raise ValueError("must be at least the number of BMT races in the last 5 years")
+        return v
 
 
 class Contribution(BaseModel):

@@ -54,7 +54,8 @@ def test_missing_field_is_rejected():
 
 
 def test_bmt5_greater_than_bmt10_is_rejected():
-    assert client.post("/api/predict", json={**EXAMPLE, "bmt_races_5y": 3, "bmt_races_10y": 1}).status_code == 422
+    r = client.post("/api/predict", json={**EXAMPLE, "bmt_races_5y": 3, "bmt_races_10y": 1})
+    assert r.status_code == 422 and r.json()["detail"][0]["loc"][-1] == "bmt_races_10y"
 
 
 def test_inconsistent_inputs_give_warning_not_error():
