@@ -148,3 +148,25 @@ def get_hybrids(seed=0):
             "log_target": [False, True],
         }, ["A_with_wave", "B_without_wave"]),
     }
+
+
+def get_hybrids_v2(seed=0):
+    """Second round: hybrids tuned as widely as the baseline models (Table 3.5).
+
+    - Two-stage GBM: the Stage-2 regressor gets exactly the GBM search space of the baselines
+      (24 combinations), so any difference to the plain GBM comes from the wave probabilities.
+    - GPBoost: 3 x 3 x 3 x 2 = 54 combinations.
+    - Two-stage SVR is dropped (clearly worst in round 1).
+    """
+    s2 = GradientBoostingRegressor(n_estimators=300, max_depth=2, learning_rate=0.03,
+                                   subsample=0.8, random_state=seed)
+    return {
+        "Hybrid-GPBoost-v2": (WaveMixedBoost(seed=seed), {
+            "num_boost_round": [100, 300, 600], "learning_rate": [0.01, 0.03, 0.1],
+            "max_depth": [1, 2, 3], "log_target": [False, True],
+        }, ["A_with_wave"]),
+        "Hybrid-TwoStage-GBM-v2": (TwoStageWave(stage2=s2, seed=seed), {
+            "stage2__n_estimators": [300, 600, 1000], "stage2__max_depth": [1, 2],
+            "stage2__learning_rate": [0.01, 0.03], "log_target": [False, True],
+        }, ["A_with_wave", "B_without_wave"]),
+    }

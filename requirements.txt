@@ -10,3 +10,10 @@ jupyter>=1.0
 ipykernel>=6.29
 nbformat>=5.9
 skrebate>=0.8
+catboost>=1.2
+# optional, large (installs PyTorch): tabpfn
+fastapi>=0.110
+uvicorn>=0.29
+joblib
+pytest
+httpx

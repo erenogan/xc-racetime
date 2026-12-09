@@ -11,3 +11,5 @@ data/raw/*
 data/processed/
 
 !data/raw/README.txt
+# trained models contain training rows (SVR support vectors, SHAP background) -> share privately, not via git
+backend/models/*.joblib
