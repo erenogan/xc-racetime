@@ -1,7 +1,7 @@
 # Predicting the Race Time of Cross-Country Skiers with a Hybrid ML Model
 
 CENG499 Graduation Project, Hasan Kalyoncu University, Department of Computer Engineering
-Team: Eren Oğan, Enes Güzel, Hamza Karayiğit. Supervisor: Dr. Shahaboddin Daneshvar
+Team: Eren oğan, Enes Güzel, Hamza Karayiğit. Supervisor: Dr. Shahaboddin Daneshvar
 
 Predicts the finishing time (minutes) of a skier in the 32-km 2013 Boulder Mountain Tour from self-reported survey data, using baseline ML models, a hybrid model, and a web application.
 
