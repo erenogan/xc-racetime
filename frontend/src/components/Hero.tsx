@@ -244,7 +244,7 @@ export default function Hero({ status, mock, theme, onToggleTheme }: HeroProps) 
 
           <ul className="mt-7 flex flex-wrap gap-2.5">
             {STATS.map((s, i) => (
-              <li key={s.label} className="glass rise rounded-2xl px-4 py-2.5" style={{ animationDelay: `${240 + i * 70}ms` }}>
+              <li key={s.label} className="glass rise relative cursor-default rounded-2xl px-4 py-2.5 transition-[scale,background-color] duration-200 ease-out hover:z-10 hover:scale-115 hover:bg-white/25 motion-reduce:hover:scale-100" style={{ animationDelay: `${240 + i * 70}ms` }}>
                 <span className="block font-display text-lg font-bold leading-none text-white">{s.value}</span>
                 <span className="mt-1 block text-[11px] font-medium uppercase tracking-wide text-blue-100/90">{s.label}</span>
               </li>
