@@ -27,6 +27,7 @@ The service must allow CORS for `http://localhost:5173`.
 
 ## Extra features (no backend changes)
 
+- **Opening animation**: a short real video clip (`public/ski-intro.mp4`, WebM fallback `ski-intro.webm`, 3.8 s, about 1 MB each) of a skier spraying snow over the camera; the snowy frame then slides away and reveals the page. Click or any key skips it; it is not shown when the system asks for reduced motion, or if the video cannot play.
 - **Day / night theme**: toggle in the header; remembered in the browser, first visit follows the system setting.
 - **With or without a starting wave**: after a prediction, the same skier is also predicted with the other scenario (or with a wave the user picks) and both intervals are shown on one scale.
 - **What if…?**: sliders for the three weekly training inputs send debounced requests (400 ms) to `/api/predict` and show the new prediction. The card states that this is model behaviour, not training advice.
@@ -45,6 +46,7 @@ src/
   theme.ts          day / night theme
   components/       Hero, PredictionForm, FieldControl, WaveSection,
                     ResultCard, IntervalBar, ContributionChart, Confetti,
-                    ScenarioCompare, WhatIf, ResultStates, Disclaimer, Icons
+                    ScenarioCompare, WhatIf, SkiIntro, ResultStates,
+                    Disclaimer, Icons
   App.tsx           page state: idle / loading / error / result
 ```

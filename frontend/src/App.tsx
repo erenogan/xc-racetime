@@ -13,6 +13,7 @@ import { EmptyState, ErrorState, LoadingState } from "./components/ResultStates"
 import Disclaimer from "./components/Disclaimer";
 import ScenarioCompare from "./components/ScenarioCompare";
 import WhatIf from "./components/WhatIf";
+import SkiIntro from "./components/SkiIntro";
 import { useTheme } from "./theme";
 import { RefreshIcon } from "./components/Icons";
 
@@ -158,6 +159,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-sans">
+      <SkiIntro />
       <Hero status={service} mock={USE_MOCK} theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="relative z-10 mx-auto -mt-24 max-w-7xl px-5 pb-12 sm:-mt-28 sm:px-8">
